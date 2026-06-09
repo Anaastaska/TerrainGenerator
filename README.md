@@ -1,42 +1,114 @@
-# Documentation of the task 07-Terrain
+# Procedural Terrain Generator
+
+![Showcase](-s128-r30.png)
+
+A procedural terrain generation tool written in C# using OpenGL and Silk.NET.
+
+The project generates terrain meshes from scratch using the Diamond-Square algorithm and renders them with dynamic lighting, vertex normals, and texture support.
+
+---
+
+## Features
+
+### Terrain Generation
+
+* Diamond-Square terrain generation algorithm
+* Configurable terrain size (2ⁿ + 1)
+* Adjustable roughness parameter
+* Randomized terrain generation
+
+### Mesh Generation
+
+* Procedural vertex generation
+* Automatic triangle mesh creation
+* UV coordinate generation
+* Heightmap-based terrain construction
+
+### Rendering
+
+* OpenGL rendering pipeline
+* Phong shading
+* Vertex normal calculation
+* Texture mapping support
+* Perspective and orthographic cameras
+
+### Terrain Visualization
+
+* Height-based color assignment
+* Water regions
+* Ground regions
+* Mountain regions
+
+### Runtime Interaction
+
+* Camera controls
+* Wireframe-ready mesh structure
+* Dynamic subdivision
+* Dynamic simplification (LOD-style demonstration)
+
+---
+
+## Technical Highlights
+
+### Implemented From Scratch
+
+* Diamond-Square terrain generation
+* Heightmap generation
+* Terrain triangulation
+* Vertex normal computation
+* UV generation
+* Terrain color classification
+* Mesh subdivision
+* Mesh simplification
+
+---
+
+## Generation Pipeline
+
+1. Generate a heightmap using the Diamond-Square algorithm.
+2. Convert heightmap values into terrain vertices.
+3. Generate triangle indices for the terrain mesh.
+4. Calculate face normals.
+5. Accumulate and normalize vertex normals.
+6. Generate UV coordinates.
+7. Assign terrain colors based on elevation.
+8. Render the final mesh using OpenGL.
+
+---
+
+## Controls
+
+| Key         | Action                  |
+| ----------- | ----------------------- |
+| T           | Toggle texture          |
+| I           | Toggle Phong shading    |
+| P           | Toggle perspective mode |
+| C           | Reset camera            |
+| S           | Subdivide terrain       |
+| U           | Simplify terrain        |
+| Mouse Wheel | Zoom                    |
+| Left Mouse  | Rotate camera           |
+
+---
+
+## Technologies
+
+* C#
+* .NET
+* OpenGL
+* Silk.NET
+
+---
+
+## Example Results
+
+### Generated Terrain with one subdivision level
+
+![Terrain](-s512-r50OneSubdiv.png)
+
 
 ## Author
-Anastasia Grigoryan
 
-## Command line arguments
--w        ---Width of window. <br />
--h        ---Height of window. <br />
--t        ---File-name of texture. Default = "logo.png". <br />
--s        ---Size of terrain. Should be power of 2 <br />
--r        ---Roughness(Hausdorff coefficient) for scale z coordinate of vertex. <br />
+**Anastasia Grigoryan**
 
-## Input data
-Input : -t logo340x340w.png -s 512 -r 50 
-![Output](-s512-r50OneSubdiv.png)
-This vizualization of terrain also uses one level of subdivision.
-
-## Commands
-**Keyboard commands** to change the terrain triangle mesh:
-* **Subdivide** the mesh - S.
-* **Updivide** the mesh - U.
-
-# My solution
-I used recommended simple and efficient
-[Diamond-square algorithm](https://en.wikipedia.org/wiki/Diamond-square_algorithm).
-I created simple grid[i,j], there i - is x coordinate, j - y coordinate and grid[i,j] is z coordinate. For each element of grid i calculated z coordinate(height), based on height i also calculated RGB values(water,grass,mountain). After that i calculated normals via cross product of vertices that creates triangle with that vertex for that i calculate normal right now.
-And after that i added all that information to vertexBuffer.
-Also i calculated indexBuffer based on my grid[,]. For each vertex i created 2 tringles: first one between its element, next element in the grid and diagonal element, and the second one is between its element, element in the grid under that element and diagonal element.
-For subdivision and and Updivision i used this strategy:
-I re-upload the whole `VB` and `IB` every time subdivision/updivision is required.
-
-## Use of AI
-[https://chat.openai.com/share/2d30314f-985e-4dcf-8b0e-83fab9f8c7b7 ](https://chat.openai.com/share/8f7a5869-56c9-408d-8f2a-cf2d6117ebc0)
-I expired by this description of algorithm, but i should do it myself as this one worked not correctly. 
-
-# Images
-
-![Screenshot](-s128-r30.png)
-Example of terrain visualization for size 128x128 and roughness of 30.
-
-![Screenshot](-s512-r50OneSubdiv.png)
-Example of terrain visualization for size 512x512 and roughness of 30. Also one level of subdiv was used.
+Technical Artist | Unreal Engine | Procedural Generation | Computer Graphics
